@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ♥</title>
+  <meta name="description" content="A birthday keepsake website made with love." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' x='8' font-size='48' fill='%23b85d68'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Editorial & Handwritten Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Paper Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Full-Viewport Confetti Layer (used on celebration moments) -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       ENTRANCE KEEPSAKE CURTAIN
+       ===================================================================== -->
+  <div id="gift-curtain" class="gift-curtain" role="dialog" aria-modal="true" aria-labelledby="curtain-title">
+    <div class="curtain-card">
+      <div class="curtain-border" aria-hidden="true"></div>
+      <p id="curtain-eyebrow" class="eyebrow">A Keepsake Made Just For You</p>
+      <h1 id="curtain-title" class="curtain-title">
+        <span id="curtain-heading-prefix">Happy Birthday,</span>
+        <em id="curtain-recipient">My Love</em>
+      </h1>
+      <p id="curtain-subtext" class="curtain-subtext">
+        Put your volume up just a little, take a quiet breath, and open your gift.
+      </p>
+
+      <div class="curtain-actions">
+        <button id="open-gift-btn" class="btn-wax-cta" type="button">
+          <span class="wax-mini" id="curtain-seal-symbol" aria-hidden="true">♥</span>
+          <span id="open-gift-label">Open Your Gift</span>
+        </button>
+        <button id="open-quiet-btn" class="btn-text-subtle" type="button">
+          Open quietly without music
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MINIMAL STICKY NAVIGATION
+       ===================================================================== -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-heart" aria-hidden="true">♥</span>
+        <span id="nav-brand-name">For You</span>
+      </a>
+      <nav class="nav-links" aria-label="Birthday sections">
+        <a href="#birthday-msg">Birthday Note</a>
+        <a href="#memories">Memories</a>
+        <a href="#letter">Letter</a>
+        <a href="#reasons">Reasons</a>
+        <a href="#cake-section">Make a Wish</a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HERO COVER
+         =================================================================== -->
+    <section id="hero" class="hero-section">
+      <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-content container">
+        <div class="hero-crest reveal-on-scroll">
+          <span id="hero-milestone">Celebrating You</span>
+          <span class="crest-dot" aria-hidden="true">•</span>
+          <span id="hero-date">December 3, 2026</span>
+        </div>
+
+        <p id="hero-eyebrow" class="eyebrow reveal-on-scroll">A Little Corner of the Internet</p>
+
+        <h1 class="hero-headline reveal-on-scroll">
+          <span id="hero-line1">Happy Birthday,</span>
+          <span id="hero-recipient" class="hero-name">My Love</span>
+          <em id="hero-accent" class="hero-accent">to my favorite person.</em>
+        </h1>
+
+        <p id="hero-subtitle" class="hero-subtitle reveal-on-scroll">
+          I wanted to give you something you can come back to whenever you want—a collection of our favorite moments, the reasons I adore you, and a wish for the year ahead.
+        </p>
+
+        <!-- Optional Live Anniversary / Days Together Counter -->
+        <div id="together-counter" class="together-counter hidden reveal-on-scroll" aria-live="polite">
+          <p class="counter-label" id="counter-label">Every moment loving you</p>
+          <div class="counter-grid">
+            <div class="counter-unit">
+              <strong id="cnt-days">0</strong>
+              <span>Days</span>
+            </div>
+            <div class="counter-unit">
+              <strong id="cnt-hours">0</strong>
+              <span>Hours</span>
+            </div>
+            <div class="counter-unit">
+              <strong id="cnt-mins">0</strong>
+              <span>Minutes</span>
+            </div>
+            <div class="counter-unit">
+              <strong id="cnt-secs">0</strong>
+              <span>Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#birthday-msg" class="scroll-cue reveal-on-scroll">
+          <span id="hero-scroll-prompt">Scroll through our story</span>
+          <span class="scroll-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Delicate Botanical Divider -->
+      <div class="section-divider" aria-hidden="true">
+        <svg viewBox="0 0 220 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 14H88M132 14H210" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35"/>
+          <path d="M110 4C112 9 116 12 121 14C116 16 112 19 110 24C108 19 104 16 99 14C104 12 108 9 110 4Z" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="94" cy="14" r="1.8" fill="currentColor" opacity="0.6"/>
+          <circle cx="126" cy="14" r="1.8" fill="currentColor" opacity="0.6"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BIRTHDAY MESSAGE CARD (SEPARATE FROM THE SEALED LOVE LETTER)
+         =================================================================== -->
+    <section id="birthday-msg" class="section birthday-msg-section">
+      <div class="container">
+        <div class="birthday-msg-card reveal-on-scroll">
+          <p id="bmsg-eyebrow" class="eyebrow">A Birthday Wish</p>
+          <h2 id="bmsg-title" class="section-title">To my favourite person, my MOTUU! 💗</h2>
+          <div id="bmsg-body" class="birthday-msg-body">
+            <!-- Populated dynamically from config.js -->
+          </div>
+          <div class="birthday-msg-signoff">
+            <p id="bmsg-closing" class="bmsg-closing">With lots of love,</p>
+            <p id="bmsg-signature" class="bmsg-signature">Someone who wishes nothing but the best for you. 💗</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER I: POLAROID MEMORY GALLERY
+         =================================================================== -->
+    <section id="memories" class="section gallery-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p id="gallery-eyebrow" class="eyebrow">Chapter I • Polaroids & Time Stamps</p>
+          <h2 id="gallery-title" class="section-title">Moments I Keep Close</h2>
+          <p id="gallery-subtitle" class="section-subtitle">
+            Click any Polaroid to flip it over and read the little note behind it.
+          </p>
+        </header>
+
+        <div id="gallery-filters" class="gallery-filters reveal-on-scroll" role="tablist" aria-label="Filter memories">
+          <!-- Populated dynamically from config.js -->
+        </div>
+
+        <div id="polaroid-grid" class="polaroid-grid">
+          <!-- Populated dynamically from config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER II: OPENABLE LOVE LETTER
+         =================================================================== -->
+    <section id="letter" class="section letter-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p id="letter-eyebrow" class="eyebrow">Chapter II • Sealed With Love</p>
+          <h2 id="letter-title" class="section-title">A Letter For Your Birthday</h2>
+          <p id="letter-subtitle" class="section-subtitle">
+            Tap the crimson wax seal to open the envelope.
+          </p>
+        </header>
+
+        <div class="envelope-stage reveal-on-scroll" id="envelope-stage">
+          <!-- Closed / Opening Envelope -->
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope" id="envelope" role="region" aria-label="Birthday love letter envelope">
+              <div class="envelope-back"></div>
+              <div class="envelope-inner-lining"></div>
+
+              <!-- Preview sheet peeking inside envelope -->
+              <div class="envelope-sheet-preview" aria-hidden="true">
+                <span class="preview-line short"></span>
+                <span class="preview-line"></span>
+                <span class="preview-line"></span>
+              </div>
+
+              <div class="envelope-left"></div>
+              <div class="envelope-right"></div>
+              <div class="envelope-bottom"></div>
+              <div class="envelope-flap"></div>
+
+              <div class="envelope-postmark">
+                <span id="letter-postmark">SPECIAL DELIVERY • FOR YOUR EYES ONLY</span>
+              </div>
+
+              <div class="envelope-address">
+                <span>To: <em id="envelope-to">My Love</em></span>
+                <small id="envelope-date-stamp">December 3, 2026</small>
+              </div>
+
+              <button
+                id="wax-seal-btn"
+                class="wax-seal-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="letter-card"
+                aria-label="Break wax seal and open birthday letter"
+              >
+                <span class="wax-seal-ring"></span>
+                <span class="wax-seal-symbol" id="wax-seal-symbol">♥</span>
+              </button>
+            </div>
+            <p class="envelope-hint" id="envelope-hint">Click the wax seal to open</p>
+          </div>
+
+          <!-- Expanded Stationery Letter (smoothly revealed when seal breaks) -->
+          <article class="letter-card" id="letter-card" aria-hidden="true">
+            <div class="letter-paper">
+              <div class="letter-top-ornament" aria-hidden="true">❦</div>
+              <p class="letter-date-line" id="letter-card-date">December 3, 2026</p>
+              <p class="letter-salutation" id="letter-salutation">My dearest,</p>
+              <div class="letter-body" id="letter-body">
+                <!-- Populated dynamically -->
+              </div>
+              <div class="letter-signoff">
+                <p class="letter-closing" id="letter-closing">Happy birthday, today and always.</p>
+                <p class="letter-signature" id="letter-signature">All my love</p>
+              </div>
+              <div class="letter-actions">
+                <button id="fold-letter-btn" class="btn-outline" type="button">
+                  Fold Back Into Envelope
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER III: REASONS I LOVE YOU (KEEPSAKE JAR & CARD DECK)
+         =================================================================== -->
+    <section id="reasons" class="section reasons-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p id="reasons-eyebrow" class="eyebrow">Chapter III • Keepsake Jar</p>
+          <h2 id="reasons-title" class="section-title">Little Reasons I Adore You</h2>
+          <p id="reasons-subtitle" class="section-subtitle">
+            Pull a folded note from the jar—or flip through the stack whenever you need a reminder.
+          </p>
+        </header>
+
+        <div class="reasons-layout reveal-on-scroll">
+          <!-- Left: Illustrated Keepsake Jar -->
+          <div class="jar-panel">
+            <div class="jar-stage" id="jar-stage">
+              <svg class="keepsake-jar-svg" viewBox="0 0 240 290" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Wooden / Cork Lid -->
+                <rect x="68" y="18" width="104" height="22" rx="6" fill="#C99B6B" stroke="#7E5738" stroke-width="2"/>
+                <rect x="76" y="40" width="88" height="14" rx="4" fill="#E9DFD1" stroke="#B6A391" stroke-width="2"/>
+                <!-- Ribbon & Tag around neck -->
+                <path d="M72 52C102 60 138 60 168 52" stroke="#B85D68" stroke-width="5" stroke-linecap="round"/>
+                <path d="M120 56L110 74M120 56L132 72" stroke="#B85D68" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="104" y="70" width="32" height="20" rx="3" transform="rotate(-5 104 70)" fill="#FFFDF8" stroke="#D5C4B2" stroke-width="1.5"/>
+                <text x="120" y="83" text-anchor="middle" fill="#B85D68" font-size="11" font-family="serif">♥</text>
+
+                <!-- Glass Jar Body -->
+                <path
+                  d="M66 54C52 66 44 84 44 108V238C44 256 58 270 76 270H164C182 270 196 256 196 238V108C196 84 188 66 174 54H66Z"
+                  fill="rgba(255, 253, 249, 0.72)"
+                  stroke="#C4B4A3"
+                  stroke-width="2.5"
+                />
+
+                <!-- Folded Little Paper Notes Inside Jar -->
+                <g class="jar-notes-pile">
+                  <rect x="62" y="214" width="44" height="22" rx="5" transform="rotate(-12 62 214)" fill="#F3D2D5" stroke="#D89EA5" stroke-width="1.2"/>
+                  <rect x="108" y="218" width="46" height="22" rx="5" transform="rotate(8 108 218)" fill="#F8E7C9" stroke="#D6B783" stroke-width="1.2"/>
+                  <rect x="142" y="206" width="40" height="22" rx="5" transform="rotate(-18 142 206)" fill="#E4EBDF" stroke="#9FB297" stroke-width="1.2"/>
+                  <rect x="78" y="192" width="46" height="22" rx="5" transform="rotate(14 78 192)" fill="#FFFBF2" stroke="#D9C8B8" stroke-width="1.2"/>
+                  <rect x="122" y="188" width="44" height="22" rx="5" transform="rotate(-7 122 188)" fill="#F3D2D5" stroke="#D89EA5" stroke-width="1.2"/>
+                  <rect x="64" y="170" width="42" height="21" rx="5" transform="rotate(-20 64 170)" fill="#F8E7C9" stroke="#D6B783" stroke-width="1.2"/>
+                  <rect x="104" y="164" width="46" height="21" rx="5" transform="rotate(9 104 164)" fill="#E4EBDF" stroke="#9FB297" stroke-width="1.2"/>
+                  <rect x="136" y="166" width="40" height="21" rx="5" transform="rotate(20 136 166)" fill="#FFFBF2" stroke="#D9C8B8" stroke-width="1.2"/>
+                  <rect x="86" y="142" width="44" height="21" rx="5" transform="rotate(-9 86 142)" fill="#F3D2D5" stroke="#D89EA5" stroke-width="1.2"/>
+                </g>
+
+                <!-- Glass Highlights -->
+                <path d="M62 104V234" stroke="rgba(255,255,255,0.85)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M72 114V156" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+
+              <!-- Floating pulled paper animation element -->
+              <div class="jar-pop-note" id="jar-pop-note" aria-hidden="true">♥</div>
+            </div>
+
+            <p class="jar-counter" id="reasons-progress">Note 1 of 12</p>
+
+            <div class="jar-controls">
+              <button id="pull-reason-btn" class="btn-primary" type="button">
+                Pull Another Note
+              </button>
+              <button id="shuffle-reasons-btn" class="btn-outline" type="button">
+                Shuffle
+              </button>
+            </div>
+
+            <button id="toggle-all-reasons-btn" class="btn-text-subtle" type="button" aria-expanded="false">
+              View all notes at once
+            </button>
+          </div>
+
+          <!-- Right: Interactive Stacked Note Card -->
+          <div class="deck-panel">
+            <div class="card-stack" id="reason-stack">
+              <div class="stack-card back-2" aria-hidden="true"></div>
+              <div class="stack-card back-1" aria-hidden="true"></div>
+              <div
+                class="stack-card front-card"
+                id="active-reason-card"
+                role="button"
+                tabindex="0"
+                aria-label="Read next reason I adore you"
+              >
+                <div class="reason-card-top">
+                  <span class="reason-number" id="reason-number">No. 01</span>
+                  <span class="reason-category" id="reason-category">Your Laugh</span>
+                </div>
+                <blockquote class="reason-quote" id="reason-quote">
+                  The way your genuine laugh can turn around my entire day in under three seconds.
+                </blockquote>
+                <div class="reason-card-footer">
+                  <span class="tap-prompt">Click card for next →</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="deck-nav">
+              <button id="prev-reason-btn" class="icon-circle-btn" type="button" aria-label="Previous note">←</button>
+              <span class="deck-dots" id="deck-dots" aria-hidden="true"></span>
+              <button id="next-reason-btn" class="icon-circle-btn" type="button" aria-label="Next note">→</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable All Notes Grid -->
+        <div id="reasons-all-grid" class="reasons-all-grid hidden" aria-hidden="true">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER IV: INTERACTIVE BIRTHDAY CAKE & MAKE A WISH
+         =================================================================== -->
+    <section id="cake-section" class="section cake-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p id="cake-eyebrow" class="eyebrow">Chapter IV • Make a Wish</p>
+          <h2 id="cake-title" class="section-title">Blow Out Your Candles</h2>
+          <p id="cake-subtitle" class="section-subtitle">
+            Close your eyes, make a wish, and tap each flame—or blow softly into your microphone.
+          </p>
+        </header>
+
+        <div class="cake-stage reveal-on-scroll">
+          <div class="cake-illustration" id="cake-illustration">
+            <!-- Dynamic Candles Row -->
+            <div class="candles-row" id="candles-row" role="group" aria-label="Birthday candles">
+              <!-- Populated dynamically from config.js -->
+            </div>
+
+            <!-- Crafted Multi-Tier Editorial Birthday Cake -->
+            <div class="cake-tiers" aria-hidden="true">
+              <div class="cake-top-tier">
+                <div class="frosting-drip">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-berry b1"></div>
+                <div class="cake-berry b2"></div>
+                <div class="cake-berry b3"></div>
+              </div>
+              <div class="cake-bottom-tier">
+                <div class="frosting-drip wide">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="cake-ribbon"></div>
+              </div>
+              <div class="cake-stand">
+                <div class="stand-plate"></div>
+                <div class="stand-stem"></div>
+                <div class="stand-base"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Candle Status & Interactive Controls -->
+          <p class="candle-status" id="candle-status" aria-live="polite">
+            5 candles glowing • Tap a flame or blow them out
+          </p>
+
+          <div class="mic-meter-wrap hidden" id="mic-meter-wrap">
+            <span class="mic-dot"></span>
+            <span class="mic-label">Listening — blow gently toward your mic!</span>
+            <div class="mic-bar">
+              <div class="mic-bar-fill" id="mic-bar-fill"></div>
+            </div>
+          </div>
+
+          <p class="mic-feedback hidden" id="mic-feedback" role="status"></p>
+
+          <div class="cake-controls">
+            <button id="blow-all-btn" class="btn-primary" type="button">
+              Blow Out All Candles
+            </button>
+            <button id="mic-blow-btn" class="btn-outline" type="button">
+              🎙️ Use Microphone to Blow
+            </button>
+            <button id="relight-btn" class="btn-outline hidden" type="button">
+              ✨ Relight Candles
+            </button>
+          </div>
+
+          <!-- Revealed Wish Card -->
+          <div id="wish-reveal" class="wish-reveal hidden" aria-live="polite">
+            <div class="wish-sparkles" aria-hidden="true">✦ ✧ ✦</div>
+            <h3 id="wish-reveal-title">Your Wish Is Sent Into The Universe</h3>
+            <p id="wish-reveal-message">
+              May this new year bring you gentle days, wild joy, and every single thing you just wished for. Happy Birthday!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BIRTHDAY SOUNDTRACK SECTION
+         =================================================================== -->
+    <section id="soundtrack" class="section soundtrack-section">
+      <div class="container">
+        <div class="soundtrack-card reveal-on-scroll">
+          <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+            <div class="vinyl-grooves"></div>
+            <div class="vinyl-label">♥</div>
+          </div>
+          <div class="soundtrack-info">
+            <p class="eyebrow" id="soundtrack-eyebrow">Soundtrack</p>
+            <h2 class="soundtrack-heading" id="soundtrack-heading">Our Birthday Soundtrack</h2>
+            <p class="soundtrack-track" id="soundtrack-track-name">
+              Birthday Music Box — Playing softly for you
+            </p>
+            <p class="soundtrack-note" id="soundtrack-note">
+              Press play anytime while reading—or drop your favorite song into config.js to play it right here.
+            </p>
+
+            <div class="soundtrack-controls" id="soundtrack-controls">
+              <button id="soundtrack-play-btn" class="btn-primary" type="button">
+                ▶ Play Melody
+              </button>
+            </div>
+
+            <!-- Optional Spotify / YouTube Embed Area -->
+            <div id="soundtrack-embed-wrap" class="soundtrack-embed-wrap hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-heart" aria-hidden="true">♥</p>
+      <p class="footer-note" id="footer-note">Crafted with love just for your birthday.</p>
+      <p class="footer-meta">
+        <span id="footer-recipient">For My Love</span> • <span id="footer-date">December 3, 2026</span>
+      </p>
+      <a href="#hero" class="footer-top-link">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MEMORY LIGHTBOX MODAL
+       ===================================================================== -->
+  <div id="memory-modal" class="memory-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-caption">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="Close memory">&times;</button>
+
+      <div class="modal-content">
+        <div class="modal-photo-frame">
+          <img id="modal-image" src="" alt="" />
+        </div>
+
+        <div class="modal-details">
+          <div class="modal-meta">
+            <span id="modal-chapter" class="modal-badge">Memory</span>
+            <span id="modal-date">Date</span>
+          </div>
+          <h3 id="modal-caption" class="modal-caption">Caption</h3>
+          <p id="modal-location" class="modal-location"></p>
+
+          <div class="modal-note-box">
+            <p class="modal-note-label">Behind this photo</p>
+            <p id="modal-note" class="modal-note-text"></p>
+          </div>
+
+          <div class="modal-nav">
+            <button id="modal-prev-btn" class="btn-outline" type="button">← Previous</button>
+            <button id="modal-next-btn" class="btn-outline" type="button">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FLOATING COMPACT MUSIC PILL
+       ===================================================================== -->
+  <div id="music-pill" class="music-pill hidden" role="region" aria-label="Music player controls">
+    <button id="pill-toggle-btn" class="pill-play-btn" type="button" aria-label="Play or pause music">
+      <span id="pill-icon">▶</span>
+    </button>
+    <div class="pill-meta">
+      <span class="pill-title" id="pill-track-title">Birthday Music Box</span>
+      <span class="pill-eq" id="pill-eq" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </div>
+    <a href="#soundtrack" class="pill-link" title="Go to soundtrack">♫</a>
+  </div>
+
+  <!-- Config & App Scripts (classic scripts so file:// works cleanly too) -->
+  <script src="config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/cake.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

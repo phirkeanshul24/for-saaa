@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart QR Studio — For Saaa ♥</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' x='8' font-size='48' fill='%23b85d68'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .qr-studio-wrap {
+      width: min(1040px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      padding: 2.75rem 0 4rem;
+    }
+    .qr-header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+    .qr-header h1 {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+    }
+    .qr-header p {
+      margin: 0 auto;
+      max-width: 600px;
+      color: var(--ink-secondary);
+      font-size: 0.96rem;
+    }
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .qr-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .qr-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .field-group {
+      margin-bottom: 1.15rem;
+    }
+    .field-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .field-group input[type="text"],
+    .field-group input[type="url"],
+    .field-group select {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(112, 91, 76, 0.25);
+      background: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+    }
+    .field-group input:focus,
+    .field-group select:focus {
+      outline: 2px solid var(--accent-rose);
+      border-color: transparent;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 500px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    .url-warning {
+      margin-top: 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      background: #fdf3e3;
+      border: 1px solid rgba(196, 154, 92, 0.45);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #6b4e23;
+    }
+    .url-error {
+      margin-top: 0.55rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      background: #fbe9eb;
+      border: 1px solid rgba(184, 93, 104, 0.45);
+      font-size: 0.82rem;
+      color: var(--accent-rose-deep);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      margin-top: 0.4rem;
+      cursor: pointer;
+    }
+    .qr-preview-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .canvas-stage {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      padding: 12px;
+      background:
+        linear-gradient(45deg, #f3ece2 25%, transparent 25%),
+        linear-gradient(-45deg, #f3ece2 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #f3ece2 75%),
+        linear-gradient(-45deg, transparent 75%, #f3ece2 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      place-items: center;
+    }
+    .canvas-stage canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+    .qr-meta-pill {
+      margin: 0.9rem 0 1.2rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+    }
+    .back-link-row {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <main class="qr-studio-wrap">
+    <header class="qr-header">
+      <p class="eyebrow">Keepsake Gift Add-On</p>
+      <h1>Heart-Shaped QR Studio ♥</h1>
+      <p>
+        Create a scannable heart-shaped QR code to print on a birthday card, stick on a gift box, or send to Saaa on WhatsApp.
+      </p>
+    </header>
+
+    <div class="qr-grid">
+      <!-- Left Controls -->
+      <section class="qr-panel" aria-label="QR code customization">
+        <div class="field-group">
+          <label for="qr-url">Website Link (URL)</label>
+          <input
+            id="qr-url"
+            type="url"
+            placeholder="https://for-saaa.netlify.app"
+            autocomplete="off"
+          />
+          <div id="url-warning" class="url-warning hidden">
+            <strong>Heads up:</strong> Local links (<code>localhost</code>, <code>192.168.x.x</code>, or <code>file://</code>) only work on this PC or your home Wi-Fi.
+            Before sending the QR to Saaa, drop the <code>birthday-gift</code> folder onto
+            <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a>,
+            paste your live <code>https://...</code> link here, and download again!
+          </div>
+          <div id="url-error" class="url-error hidden"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label for="qr-layout">Heart Style</label>
+            <select id="qr-layout">
+              <option value="mosaic">Heart Mosaic (45° True Heart)</option>
+              <option value="frame">Framed Heart (Upright 0°)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="qr-module-style">Pixel Shape</label>
+            <select id="qr-module-style">
+              <option value="dots">Soft Dots</option>
+              <option value="hearts">Tiny Hearts</option>
+              <option value="rounded">Rounded Squares</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field-group">
+            <label for="qr-palette">Color Theme</label>
+            <select id="qr-palette">
+              <option value="rose">Rose &amp; Espresso</option>
+              <option value="crimson">Crimson Wax</option>
+              <option value="classic">Classic High-Contrast</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="qr-badge">Center Heart Emblem</label>
+            <select id="qr-badge">
+              <option value="♥">♥ Heart</option>
+              <option value="S">S Initial</option>
+              <option value="">None (Fastest Scan)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="card-title">Printable Card Title</label>
+          <input id="card-title" type="text" value="For My Motuuu ♥" />
+        </div>
+
+        <div class="field-group">
+          <label for="card-caption">Printable Card Bottom Note</label>
+          <input id="card-caption" type="text" value="Scan me with your camera, Saaa" />
+        </div>
+
+        <label class="checkbox-row">
+          <input id="qr-transparent" type="checkbox" />
+          <span>Transparent background on Heart QR PNG (for stickers / layering)</span>
+        </label>
+      </section>
+
+      <!-- Right Preview & Downloads -->
+      <section class="qr-panel qr-preview-panel" aria-label="Heart QR code preview">
+        <div class="canvas-stage">
+          <canvas id="qr-canvas" width="1200" height="1200"></canvas>
+        </div>
+
+        <p id="qr-meta" class="qr-meta-pill">
+          Tip: Point your phone camera right at the preview above to test-scan it!
+        </p>
+
+        <div class="download-actions">
+          <button id="download-qr-btn" class="btn-primary" type="button">
+            Download Heart QR (PNG)
+          </button>
+          <button id="download-card-btn" class="btn-outline" type="button">
+            Download Printable Card
+          </button>
+        </div>
+
+        <div class="back-link-row">
+          <a href="index.html" class="btn-text-subtle">← Back to Saaa's Birthday Website</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <canvas id="card-export-canvas" class="hidden"></canvas>
+
+  <script src="config.js"></script>
+  <script src="js/qr-encoder.js"></script>
+  <script src="js/qr-heart.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const urlInput = document.getElementById("qr-url");
+      const layoutSelect = document.getElementById("qr-layout");
+      const moduleSelect = document.getElementById("qr-module-style");
+      const paletteSelect = document.getElementById("qr-palette");
+      const badgeSelect = document.getElementById("qr-badge");
+      const titleInput = document.getElementById("card-title");
+      const captionInput = document.getElementById("card-caption");
+      const transparentCheck = document.getElementById("qr-transparent");
+
+      const qrCanvas = document.getElementById("qr-canvas");
+      const exportCanvas = document.getElementById("card-export-canvas");
+      const urlWarning = document.getElementById("url-warning");
+      const urlError = document.getElementById("url-error");
+      const metaEl = document.getElementById("qr-meta");
+
+      // Smart initial URL value
+      if (window.location.protocol.startsWith("http")) {
+        urlInput.value = window.location.origin;
+      } else {
+        urlInput.value = "https://for-saaa.netlify.app";
+      }
+
+      const getOptions = () => ({
+        layout: layoutSelect.value,
+        moduleStyle: moduleSelect.value,
+        palette: paletteSelect.value,
+        badgeSymbol: badgeSelect.value,
+        transparent: transparentCheck.checked,
+        eyebrow: `HAPPY BIRTHDAY • ${(window.BIRTHDAY_CONFIG && window.BIRTHDAY_CONFIG.birthdayDate) || "DECEMBER 7, 2026"}`,
+        title: titleInput.value.trim() || "For My Motuuu ♥",
+        caption: captionInput.value.trim() || "Scan me with your camera, Saaa",
+        subcaption: "From dance practice to today • Made with love"
+      });
+
+      const updateWarning = (val) => {
+        const isLocal =
+          !val ||
+          val.startsWith("file://") ||
+          val.includes("localhost") ||
+          val.includes("127.0.0.1") ||
+          /\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(val);
+        urlWarning.classList.toggle("hidden", !isLocal);
+      };
+
+      const render = () => {
+        const text = (urlInput.value || "").trim() || "http://localhost:8080";
+        updateWarning(text);
+        urlError.classList.add("hidden");
+
+        try {
+          const qr = window.HeartQRRenderer.render(qrCanvas, text, getOptions());
+          metaEl.textContent = `QR Version ${qr.version} • Error Correction ${qr.level} • Point your phone camera here to test-scan!`;
+        } catch (err) {
+          urlError.textContent = err.message || "Could not encode this link.";
+          urlError.classList.remove("hidden");
+        }
+      };
+
+      [
+        urlInput,
+        layoutSelect,
+        moduleSelect,
+        paletteSelect,
+        badgeSelect,
+        transparentCheck
+      ].forEach((el) => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.getElementById("download-qr-btn").addEventListener("click", () => {
+        render();
+        const link = document.createElement("a");
+        link.download = "saaa-heart-qr.png";
+        link.href = qrCanvas.toDataURL("image/png");
+        link.click();
+      });
+
+      document.getElementById("download-card-btn").addEventListener("click", () => {
+        const opts = getOptions();
+        // Render non-transparent QR for clean placement on stationery card
+        const cardQRCanvas = document.createElement("canvas");
+        cardQRCanvas.width = 1200;
+        cardQRCanvas.height = 1200;
+        const text = (urlInput.value || "").trim() || "http://localhost:8080";
+        window.HeartQRRenderer.render(cardQRCanvas, text, { ...opts, transparent: false });
+        window.HeartQRRenderer.renderPrintableCard(exportCanvas, cardQRCanvas, opts);
+
+        const link = document.createElement("a");
+        link.download = "saaa-birthday-qr-card.png";
+        link.href = exportCanvas.toDataURL("image/png");
+        link.click();
+      });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(render);
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
